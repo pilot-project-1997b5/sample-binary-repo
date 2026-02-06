@@ -1,0 +1,13 @@
+name: CI (EC2 Self-Hosted)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  upload:
+    uses: pilot-project-1997b5/yanmar-workflow/.github/workflows/upload-artifact-ec2.yml@main
+    with:
+      artifact-name: prebuilt-binary
+      artifact-path: binaries/app.bin
+      retention-days: 90
+      create-release: false # Disable release creation for test
